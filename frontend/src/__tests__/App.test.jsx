@@ -43,7 +43,7 @@ describe('GDG EventHub Frontend', () => {
       api.getEvents.mockResolvedValue(mockEvents);
       render(<App />);
 
-      expect(screen.getByText('Loading...')).toBeInTheDocument();
+      expect(screen.getByRole('status', { name: /loading events/i })).toBeInTheDocument();
 
       await waitFor(() => {
         expect(screen.getByText('React Workshop')).toBeInTheDocument();

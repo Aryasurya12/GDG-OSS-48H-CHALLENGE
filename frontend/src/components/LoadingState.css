@@ -1,0 +1,125 @@
+.loading-state {
+  display: grid;
+  place-items: center;
+  gap: 1.75rem;
+  width: 100%;
+  padding: 3rem 0;
+}
+
+.loading-orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, rgba(15, 23, 42, 0.95) 48%, transparent 50%),
+    conic-gradient(from 0deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+  box-shadow: 0 0 36px rgba(99, 102, 241, 0.25);
+  animation: loading-spin 1s linear infinite;
+}
+
+.loading-orb::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.loading-orb span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow: 0 0 20px rgba(248, 250, 252, 0.75);
+}
+
+.loading-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.loading-skeleton-card {
+  display: grid;
+  gap: 0.85rem;
+  min-height: 170px;
+  padding: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  background: rgba(30, 41, 59, 0.62);
+  overflow: hidden;
+}
+
+.skeleton-row,
+.skeleton-pill {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+}
+
+.skeleton-row::after,
+.skeleton-pill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(248, 250, 252, 0.16), transparent);
+  animation: loading-shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-row {
+  height: 12px;
+}
+
+.skeleton-row-short {
+  width: 38%;
+}
+
+.skeleton-row-title {
+  width: 74%;
+  height: 20px;
+  margin-top: 0.25rem;
+}
+
+.skeleton-row-wide {
+  width: 88%;
+}
+
+.skeleton-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.skeleton-pill {
+  height: 32px;
+}
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loading-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (max-width: 768px) {
+  .loading-skeleton-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .loading-skeleton-card:nth-child(n + 3) {
+    display: none;
+  }
+}
