@@ -32,7 +32,7 @@ const RegistrationForm = ({ eventId, onSuccess }) => {
 
   if (status === 'success') {
     return (
-      <div className="registration-success">
+      <div className="registration-success" role="status" aria-live="polite">
         <h3>Registration Successful!</h3>
         <p>Thank you for registering. We look forward to seeing you there.</p>
       </div>
@@ -43,7 +43,11 @@ const RegistrationForm = ({ eventId, onSuccess }) => {
     <form className="registration-form" onSubmit={handleSubmit}>
       <h3>Register for Event</h3>
 
-      {status === 'error' && <div className="error-message">{errorMessage}</div>}
+            {status === 'error' && (
+        <div className="error-message" role="alert" aria-live="assertive">
+          {errorMessage}
+        </div>
+      )}
 
       <div className="form-group">
         <label htmlFor="name">Full Name</label>

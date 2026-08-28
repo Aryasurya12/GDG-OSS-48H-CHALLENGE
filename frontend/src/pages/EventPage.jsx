@@ -13,21 +13,23 @@ const EventPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
     const fetchEvent = async () => {
-      try {
-        setLoading(true);
-        setError(null);
-        const data = await getEventById(id);
-        setEvent(data);
-      } catch (err) {
-        setError(err.response?.status === 404 ? 'Event not found' : 'Failed to load event details');
-      } finally {
-        setLoading(false);
-      }
-    };
+    try {
+      setError(null);
+      const data = await getEventById(id);
+      setEvent(data);
+    } catch (err) {
+      setError(err.response?.status === 404 ? 'Event not found' : 'Failed to load event details');
+    }
+  };
 
-    fetchEvent();
+  useEffect(() => {
+    const loadInitialEvent = async () => {
+      setLoading(true);
+      await fetchEvent();
+      setLoading(false);
+    };
+    loadInitialEvent();
   }, [id]);
 
   if (loading) return <LoadingState />;
@@ -125,7 +127,7 @@ const EventPage = () => {
                 <RegistrationForm
                   eventId={event.id}
                   onSuccess={() => {
-                    // Could optionally refresh event data here to update registeredCount
+                    fetchEvent();
                   }}
                 />
               </>
