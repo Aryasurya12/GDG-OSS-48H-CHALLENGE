@@ -20,6 +20,16 @@ router.post('/', (req, res) => {
     return res.status(400).json({ error: 'Invalid email format' });
   }
 
+  // Prevent duplicate registration: same email registering twice for the same event
+  const alreadyRegistered = registrations.find(
+    (r) => r.email.toLowerCase() === email.toLowerCase() && r.eventId === eventId
+  );
+  if (alreadyRegistered) {
+    return res
+      .status(409)
+      .json({ error: 'This email is already registered for this event' });
+  }
+
   const newRegistration = {
     id: `reg-${Date.now()}`,
     name,
