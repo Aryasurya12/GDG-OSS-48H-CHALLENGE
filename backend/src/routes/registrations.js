@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const events = require('../data/events.json');
 
 // Mock database for registrations
 const registrations = [];
@@ -30,6 +31,15 @@ router.post('/', (req, res) => {
       .json({ error: 'This email is already registered for this event' });
   }
 
+  // Find the event and make sure it exists and isn't already full
+  const event = events.find((e) => e.id === eventId);
+  if (!event) {
+    return res.status(404).json({ error: 'Event not found' });
+  }
+  if (event.registeredCount >= event.capacity) {
+    return res.status(409).json({ error: 'This event is already full' });
+  }
+
   const newRegistration = {
     id: `reg-${Date.now()}`,
     name,
@@ -40,6 +50,9 @@ router.post('/', (req, res) => {
   };
 
   registrations.push(newRegistration);
+
+  // Keep the event's registeredCount in sync so capacity reflects reality
+  event.registeredCount += 1;
 
   res.status(201).json({ message: 'Registration successful', registration: newRegistration });
 });
