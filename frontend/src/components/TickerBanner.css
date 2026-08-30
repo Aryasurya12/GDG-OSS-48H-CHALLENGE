@@ -1,0 +1,144 @@
+.ticker-banner {
+  background: linear-gradient(90deg, 
+    rgba(15, 23, 42, 0.95), 
+    rgba(15, 23, 42, 0.85));
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+  padding: 0.75rem 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.ticker-container {
+  max-width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.ticker-content {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  white-space: nowrap;
+  animation: tickerScroll 30s linear infinite;
+  padding: 0 1rem;
+}
+
+@keyframes tickerScroll {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.ticker-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #ef4444;
+  padding: 0.25rem 0.75rem;
+  background-color: rgba(239, 68, 68, 0.1);
+  border-radius: 12px;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  flex-shrink: 0;
+}
+
+.ticker-text {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-light);
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ticker-content {
+    animation: none;
+    transform: translateX(0);
+  }
+
+  .ticker-banner {
+    background: linear-gradient(90deg, 
+      rgba(15, 23, 42, 0.9), 
+      rgba(15, 23, 42, 0.8));
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .ticker-banner {
+    padding: 0.6rem 0;
+  }
+
+  .ticker-content {
+    gap: 1.5rem;
+    padding: 0 0.75rem;
+  }
+
+  .ticker-live {
+    font-size: 0.65rem;
+    padding: 0.2rem 0.6rem;
+  }
+
+  .ticker-text {
+    font-size: 0.8rem;
+  }
+
+  @keyframes tickerScroll {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .ticker-banner {
+    padding: 0.5rem 0;
+  }
+
+  .ticker-content {
+    gap: 1rem;
+    padding: 0 0.5rem;
+  }
+
+  .ticker-live {
+    font-size: 0.6rem;
+    padding: 0.15rem 0.5rem;
+  }
+
+  .ticker-text {
+    font-size: 0.75rem;
+  }
+}
+
+/* Add subtle gradient overlay on edges to indicate scrolling */
+.ticker-banner::before,
+.ticker-banner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 30px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.ticker-banner::before {
+  left: 0;
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0.95), transparent);
+}
+
+.ticker-banner::after {
+  right: 0;
+  background: linear-gradient(90deg, transparent, rgba(15, 23, 42, 0.95));
+}
