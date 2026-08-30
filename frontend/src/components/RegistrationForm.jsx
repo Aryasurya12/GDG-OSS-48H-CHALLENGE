@@ -32,7 +32,7 @@ const RegistrationForm = ({ eventId, onSuccess }) => {
 
   if (status === 'success') {
     return (
-      <div className="registration-success">
+      <div className="registration-success" role="status" aria-live="polite">
         <h3>Registration Successful!</h3>
         <p>Thank you for registering. We look forward to seeing you there.</p>
       </div>
@@ -40,49 +40,88 @@ const RegistrationForm = ({ eventId, onSuccess }) => {
   }
 
   return (
-    <form className="registration-form" onSubmit={handleSubmit}>
-      <h3>Register for Event</h3>
+    <form
+      className="registration-form"
+      onSubmit={handleSubmit}
+      aria-labelledby="registration-form-title"
+    >
+      <h3 id="registration-form-title" className="form-title">
+        Register for Event
+      </h3>
 
-      {status === 'error' && <div className="error-message">{errorMessage}</div>}
+      {status === 'error' && (
+        <div id="form-error" className="error-message" role="alert" aria-live="assertive">
+          {errorMessage}
+        </div>
+      )}
 
-      <div className="form-group">
-        <label htmlFor="name">Full Name</label>
+      <div className="input-group">
         <input
           type="text"
           id="name"
           name="name"
+          placeholder=" "
           value={formData.name}
           onChange={handleChange}
+          autoComplete="name"
+          className="form-input"
           required
+          aria-required="true"
+          aria-invalid={status === 'error' ? 'true' : 'false'}
+          aria-describedby={status === 'error' ? 'form-error' : undefined}
         />
+        <label htmlFor="name" className="user-label">
+          Full Name
+        </label>
       </div>
 
-      <div className="form-group">
-        <label htmlFor="email">Email</label>
+      <div className="input-group">
         <input
           type="email"
           id="email"
           name="email"
+          placeholder=" "
           value={formData.email}
           onChange={handleChange}
+          autoComplete="email"
+          className="form-input"
           required
+          aria-required="true"
+          aria-invalid={status === 'error' ? 'true' : 'false'}
+          aria-describedby={status === 'error' ? 'form-error' : undefined}
         />
+        <label htmlFor="email" className="user-label">
+          Email Address
+        </label>
       </div>
 
-      <div className="form-group">
-        <label htmlFor="college">College / Organization</label>
+      <div className="input-group">
         <input
           type="text"
           id="college"
           name="college"
+          placeholder=" "
           value={formData.college}
           onChange={handleChange}
+          autoComplete="organization"
+          className="form-input"
           required
+          aria-required="true"
+          aria-invalid={status === 'error' ? 'true' : 'false'}
+          aria-describedby={status === 'error' ? 'form-error' : undefined}
         />
+        <label htmlFor="college" className="user-label">
+          College / Organization
+        </label>
       </div>
 
-      <button type="submit" className="btn-primary submit-btn" disabled={status === 'loading'}>
-        {status === 'loading' ? 'Registering...' : 'Register'}
+      <button
+        type="submit"
+        className="btn-primary submit-btn"
+        disabled={status === 'loading'}
+        aria-busy={status === 'loading'}
+      >
+        {status === 'loading' ? 'Registering...' : 'Register Now'}
       </button>
     </form>
   );

@@ -1,4 +1,6 @@
+import { SearchX } from 'lucide-react';
 import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import Hero from '../components/Hero';
 import EventCard from '../components/EventCard';
 import SearchBar from '../components/SearchBar';
@@ -21,17 +23,22 @@ const CATEGORIES = [
 ];
 
 const Home = () => {
+  const location = useLocation();
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
 
+  const LOADER_DELAY = import.meta.env.MODE === 'test' ? 0 : 1000;
   const fetchEvents = async () => {
     try {
       setLoading(true);
       setError(null);
-      const data = await getEvents();
+      const [data] = await Promise.all([
+        getEvents(),
+        new Promise((resolve) => setTimeout(resolve, LOADER_DELAY)),
+      ]);
       setEvents(data);
     } catch (err) {
       setError(err.message || 'Failed to fetch events');
@@ -41,8 +48,21 @@ const Home = () => {
   };
 
   useEffect(() => {
+    if (location.state?.resetToInitial) {
+      setSearchTerm('');
+      setSelectedCategory('All');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
     fetchEvents();
-  }, []);
+    if (location.state?.scrollToEvents) {
+      setTimeout(() => {
+        const eventsSection = document.getElementById('events');
+        if (eventsSection) {
+          eventsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100);
+    }
+  }, [location.state?.refresh]);
 
   const filteredEvents = events.filter((event) => {
     const matchesSearch =
@@ -81,19 +101,30 @@ const Home = () => {
         {!loading && !error && (
           <>
             {filteredEvents.length === 0 ? (
-              <div className="no-results">
+              <div className="no-results" role="status" aria-live="polite">
+                <div className="no-results-icon">
+                  <SearchX size={40} />
+                </div>
                 <h3>No events found</h3>
-                <p>Try adjusting your search or filters.</p>
-                <button
-                  className="btn-secondary"
-                  onClick={() => {
-                    setSearchTerm('');
-                    setSelectedCategory('All');
-                  }}
-                  style={{ marginTop: '1rem' }}
-                >
-                  Clear Filters
-                </button>
+                <p>
+                  {searchTerm
+                    ? `No events match "${searchTerm}". Try checking for spelling or searching for a different topic.`
+                    : selectedCategory !== 'All'
+                      ? `No upcoming events in the "${selectedCategory}" category.`
+                      : 'There are currently no events available.'}
+                </p>
+                {(searchTerm || selectedCategory !== 'All') && (
+                  <button
+                    type="button"
+                    className="btn-primary reset-filter-btn"
+                    onClick={() => {
+                      setSearchTerm('');
+                      setSelectedCategory('All');
+                    }}
+                  >
+                    Clear All Filters
+                  </button>
+                )}
               </div>
             ) : (
               <div className="events-grid">
